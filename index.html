@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Nome da Aplicação] - Orçamentos BIM Automatizados</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Variáveis e Reset Básico */
+        :root {
+            --cor-principal: #0d6efd; /* Azul moderno */
+            --cor-secundaria: #0a58ca;
+            --cor-destaque: #198754; /* Verde (Sucesso) */
+            --cor-fundo-claro: #f8f9fa;
+            --cor-texto: #212529;
+            --cor-texto-claro: #ffffff;
+            --sombra-card: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --transicao-suave: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--cor-texto);
+            background-color: var(--cor-fundo-claro);
+            overflow-x: hidden; /* Importante para evitar barras laterais indesejadas */
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Tipografia */
+        h1, h2, h3 {
+            color: var(--cor-secundaria);
+            font-weight: 700;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; margin-bottom: 30px; }
+        h3 { font-size: 1.75rem; margin-bottom: 15px; }
+
+        /* Estilos Comuns */
+        .section {
+            padding: 100px 0;
+            position: relative; /* Base para o paralaxe */
+            z-index: 1;
+        }
+
+        /* Botões */
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            margin: 15px 10px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: var(--transicao-suave);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background-color: var(--cor-destaque);
+            color: var(--cor-texto-claro);
+            border: 2px solid var(--cor-destaque);
+        }
+
+        .btn-primary:hover {
+            background-color: #157347;
+            box-shadow: 0 8px 20px rgba(25, 135, 84, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--cor-principal);
+            border: 2px solid var(--cor-principal);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--cor-principal);
+            color: var(--cor-texto-claro);
+        }
+
+        /* 1. Hero Section (Paralaxe) */
+        #hero {
+            background-image: url('https://via.placeholder.com/1920x1080/0d6efd/ffffff?text=Fundo+Moderno+BIM'); /* Imagem de fundo para o paralaxe */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* O segredo do Paralaxe CSS */
+            padding: 180px 0;
+            color: var(--cor-texto-claro);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        #hero h1 {
+            color: var(--cor-texto-claro);
+            font-size: 4rem;
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        #hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+        }
+        
+        /* 2. Como Funciona (Cards com Hover) */
+        #funcionalidades {
+            background-color: var(--cor-texto-claro);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .step-card {
+            background-color: var(--cor-fundo-claro);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--sombra-card);
+            text-align: left;
+            border-top: 5px solid var(--cor-principal);
+            transition: var(--transicao-suave);
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-card i {
+            font-size: 2.5rem;
+            color: var(--cor-principal);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .step-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+            color: var(--cor-texto);
+        }
+
+        /* 3. e 4. Benefícios e Demo (Layout em Duas Colunas) */
+        .feature-row {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin: 80px 0;
+            text-align: left;
+        }
+
+        .feature-content {
+            flex: 1;
+        }
+
+        .feature-visual {
+            flex: 1;
+            /* Mockup da interface */
+            min-height: 450px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-weight: 600;
+        }
+        
+        /* Inverter a ordem das colunas para alternar o visual */
+        .feature-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .benefit-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefit-list li {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .benefit-list li::before {
+            content: "\f00c"; /* Check mark */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--cor-destaque);
+            position: absolute;
+            left: 0;
+        }
+        
+        /* 5. Modelo de Preços (Interativo) */
+        #precos {
+            background-color: var(--cor-fundo-claro);
+        }
+
+        .pricing-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .price-card {
+            background-color: var(--cor-texto-claro);
+            padding: 40px 30px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: var(--sombra-card);
+            text-align: center;
+            transition: var(--transicao-suave);
+            border: 1px solid #ddd;
+        }
+
+        .price-card.featured {
+            transform: scale(1.05);
+            border: 3px solid var(--cor-principal);
+            box-shadow: 0 15px 40px rgba(13, 110, 253, 0.2);
+        }
+
+        .price-card:hover {
+             transform: translateY(-5px);
+        }
+
+        .price {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--cor-principal);
+            margin: 15px 0;
+        }
+
+        .credit-info {
+            font-size: 0.9em;
+            color: #6c757d;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        
+        /* 6. FAQ (Acordeão - Faremos a interatividade com JS) */
+        #faq {
+            background-color: var(--cor-texto-claro);
+        }
+        
+        .faq-accordion {
+            max-width: 900px;
+            margin: 50px auto;
+            text-align: left;
+        }
+
+        .faq-item {
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .faq-header {
+            padding: 20px;
+            cursor: pointer;
+            background-color: var(--cor-fundo-claro);
+            font-weight: 600;
+            color: var(--cor-texto);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-header i {
+            transition: transform 0.3s;
+        }
+
+        .faq-content {
+            padding: 0 20px;
+            max-height: 0; /* O segredo do acordeão CSS */
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: var(--cor-texto-claro);
+        }
+
+        .faq-content p {
+            padding-bottom: 20px;
+            margin-top: 10px;
+        }
+
+        .faq-item.active .faq-header {
+            background-color: #e2f0ff;
+            color: var(--cor-principal);
+        }
+
+        .faq-item.active .faq-header i {
+            transform: rotate(180deg);
+        }
+        
+        /* 8. CTA Final (Paralaxe Invertido/Fixo) */
+        #cta-final {
+            background-image: url('https://via.placeholder.com/1920x400/198754/ffffff?text=Fundo+CTA+Sucesso');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--cor-texto-claro);
+            padding: 80px 0;
+        }
+
+        #cta-final h2 {
+            color: var(--cor-texto-claro);
+        }
+        
+        /* 9. Footer */
+        footer {
+            background-color: var(--cor-texto);
+            color: var(--cor-texto-claro);
+            padding: 60px 0 20px 0;
+            font-size: 0.9em;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-col h5 {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            color: var(--cor-principal);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 5px;
+        }
+
+        .footer-col a {
+            color: var(--cor-texto-claro);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            color: var(--cor-destaque);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+        }
+
+        /* Responsividade (Para completar o visual moderno) */
+        @media (max-width: 992px) {
+            h1 { font-size: 3rem; }
+            .feature-row { flex-direction: column; text-align: center !important; }
+            .feature-row:nth-child(even) { flex-direction: column; }
+            .feature-visual { margin-top: 30px; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 576px) {
+            h1 { font-size: 2.5rem; }
+            .btn { width: 100%; margin: 10px 0; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="hero" class="section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <p style="font-weight: 600; letter-spacing: 2px;">CONSTRUÇÃO BIM | PLUGIN REVIT</p>
+            <h1>Orçamentos de Construção em Minutos, Não Horas.</h1>
+            <p>Extraia dados BIM diretamente do seu modelo Revit e gere propostas detalhadas com precisão.</p>
+            
+            <a href="#precos" class="btn btn-primary"><i class="fas fa-check-circle"></i> Teste Grátis por 7 Dias</a>
+            <a href="#" class="btn btn-secondary" style="border-color: var(--cor-texto-claro); color: var(--cor-texto-claro);">Agendar Demonstração</a>
+
+            <div style="margin-top: 40px; font-size: 1em; font-weight: 600; opacity: 0.9;">
+                <i class="fas fa-certificate" style="color: gold;"></i> Integração Certificada com Autodesk Revit
+            </div>
+        </div>
+    </header>
+
+    <section id="funcionalidades" class="section">
+        <div class="container" style="text-align: center;">
+            <h2>Como Funciona? </h2>
+            <p style="max-width: 700px; margin: 0 auto 50px auto;">O processo é simples, rápido e elimina a chance de erros humanos, utilizando 100% dos dados estruturados do seu modelo BIM.</p>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <i class="fas fa-download"></i>
+                    <h3>Passo 1: Instale o Plugin</h3>
+                    <p>Integração nativa e leve com o Revit. Instalação em menos de 1 minuto. *(Pré-requisito: Revit)*</p>
+                </div>
+                <div class="step-card">
+                    <i class="fas fa-layer-group"></i>
+                    <h3>Passo 2: Extração Inteligente</h3>
+                    <p>Com um clique, o plugin mapeia elementos (paredes, janelas, pisos) e quantifica materiais automaticamente.</p>
+                </div>
+                <div class="step-card">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Passo 3: Geração (1 Crédito)</h3>
+                    <p>Nossa IA aplica sua base de custos e gera o orçamento final detalhado em segundos. **(1 Crédito)**</p>
+                </div>
+                <div class="step-card">
+                    <i class="fas fa-file-export"></i>
+                    <h3>Passo 4: Entregue a Proposta</h3>
+                    <p>Exporte para formatos profissionais (PDF, Excel) e ganhe a negociação com precisão incomparável.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="beneficios" class="section" style="background-color: var(--cor-fundo-claro);">
+        <div class="container">
+            <h2 style="text-align: center;">Vantagem Competitiva Baseada em Dados</h2>
+
+            <div class="feature-row">
+                <div class="feature-content">
+                    <span style="color: var(--cor-destaque); font-weight: 600;">#1 Eficiência</span>
+                    <h3>O Fim da Digitação Manual de Quantitativos.</h3>
+                    <p>Automatizar é essencial. Nosso plugin assume o trabalho repetitivo de extrair quantitativos, liberando engenheiros e arquitetos para o foco em otimização de projeto e gestão.</p>
+                    <ul class="benefit-list">
+                        <li>Reduza o prazo de entrega de orçamentos de dias para minutos.</li>
+                        <li>Elimine a sobrecarga de trabalho em picos de projeto.</li>
+                        <li>Aumente a capacidade produtiva da sua equipe sem aumentar custos.</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    [MOCKUP DO RELATÓRIO DE EXTRAÇÃO DE QUANTITATIVOS]
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-content">
+                    <span style="color: var(--cor-destaque); font-weight: 600;">#2 Precisão Inigualável</span>
+                    <h3>Precisão Cirúrgica Direto do seu Modelo BIM.</h3>
+                    <p>Garanta que cada item orçado corresponda exatamente ao que foi modelado no Revit. A base para propostas de valor inquestionáveis e uma gestão financeira sólida.</p>
+                    <div style="margin-top: 20px;">
+                        <a href="#" class="btn btn-secondary">Veja o Plugin em Detalhes</a>
+                    </div>
+                </div>
+                <div class="feature-visual">
+                    [SCREENSHOT/GIF DA INTERFACE DO PLUGIN DENTRO DO REVIT]
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="precos" class="section">
+        <div class="container" style="text-align: center;">
+            <h2>Escolha o Plano Certo para Sua Escala</h2>
+            <p class="credit-info">Assinatura Base + Créditos de Consumo. **1 Orçamento Gerado = 1 Crédito**</p>
+            
+            <div class="pricing-grid">
+                
+                <div class="price-card">
+                    <h3 style="color: var(--cor-destaque);">Starter</h3>
+                    <p>Para Profissionais Liberais</p>
+                    <div class="price">R$ 99<small>/mês</small></div>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 25px;">
+                        <li><i class="fas fa-check" style="color: var(--cor-destaque);"></i> 10 Créditos/mês inclusos</li>
+                        <li><i class="fas fa-check" style="color: var(--cor-destaque);"></i> Exportação PDF/XLS</li>
+                        <li><i class="fas fa-times" style="color: #dc3545;"></i> Compra de Créditos com Desconto</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary">Assinar Starter</a>
+                </div>
+
+                <div class="price-card featured">
+                    <p style="color: var(--cor-principal); font-weight: 700; margin-bottom: 5px;">Plano Mais Vendido</p>
+                    <h3 style="color: var(--cor-principal);">Professional</h3>
+                    <p>Pequenas e Médias Construtoras</p>
+                    <div class="price">R$ 349<small>/mês</small></div>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 25px;">
+                        <li><i class="fas fa-check" style="color: var(--cor-destaque);"></i> 50 Créditos/mês inclusos</li>
+                        <li><i class="fas fa-check" style="color: var(--cor-destaque);"></i> Suporte Prioritário</li>
+                        <li><i class="fas fa-check" style="color: var(--cor-destaque);"></i> Compra de Créditos com Desconto</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Assinar Professional</a>
+                </div>
+
+                <div class="price-card">
+                    <h3 style="color: var(--cor-destaque);">Enterprise</h3>
+                    <p>Grandes Escritórios e Corporações</p>
+                    <div class="price">Sob Consulta</div>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 25px;">
+                        <li><i class="fas fa-check" style="color: var(--cor-destaque);"></i> Créditos Personalizados</li>
+                        <li><i class="fas fa-check" style="color: var(--cor-destaque);"></i> APIs para Integração Externa</li>
+                        <li><i class="fas fa-check" style="color: var(--cor-destaque);"></i> Gerenciamento de Equipe</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary">Fale com Vendas</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section">
+        <div class="container" style="text-align: center;">
+            <h2>Dúvidas Frequentes (Créditos)</h2>
+            
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>O que são créditos e como são consumidos?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p>Créditos são a moeda de consumo da plataforma. Cada vez que você extrai os dados do Revit e clica em **"Gerar Orçamento"**, **1 Crédito** é debitado da sua conta. Não há custos ocultos por complexidade do projeto.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>Os créditos mensais expiram? (Rollover)</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p>Não. Se você não usar todos os créditos inclusos no seu plano mensal, eles **acumulam (rollover)** automaticamente para o mês seguinte. Você só perde créditos se cancelar a assinatura (válidos por 180 dias após o cancelamento).</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>Posso comprar créditos adicionais a qualquer momento?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p>Sim! Você pode adquirir pacotes de créditos extras (avulsos) a qualquer momento diretamente no seu painel de controle. Clientes Professional e Enterprise têm desconto progressivo.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <span>O plugin é compatível com qual versão do Revit?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p>Nosso plugin é compatível com as versões do Autodesk Revit de 2020 a 2025. Verificamos a compatibilidade de novas versões anualmente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testemunhos" class="section" style="padding-top: 50px;">
+        <div class="container" style="text-align: center;">
+            <h2>Resultados Reais Comprovados</h2>
+            <div class="pricing-grid">
+                
+                <div class="price-card" style="width: 45%; min-width: 300px;">
+                    <i class="fas fa-quote-left" style="color: var(--cor-principal); margin-bottom: 20px;"></i>
+                    <p style="font-style: italic; font-size: 1.1em;">"Reduzimos em 70% o tempo gasto em orçamentos preliminares, permitindo que nossa equipe se concentrasse na otimização de custos. A precisão do BIM é inigualável."</p>
+                    <p style="font-weight: 700; margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px;">João M. | Gestor de Projetos, Construtora Alpha.</p>
+                </div>
+                
+                <div class="price-card" style="width: 45%; min-width: 300px;">
+                    <i class="fas fa-quote-left" style="color: var(--cor-principal); margin-bottom: 20px;"></i>
+                    <p style="font-style: italic; font-size: 1.1em;">"Como arquiteto autônomo, tempo é dinheiro. Agora, consigo entregar a proposta de valor e o orçamento detalhado ao cliente no mesmo dia. Um diferencial competitivo."</p>
+                    <p style="font-weight: 700; margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px;">Carla S. | Arquiteta e Urbanista.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta-final" class="section">
+        <div class="hero-overlay" style="background-color: rgba(0, 0, 0, 0.4);"></div>
+        <div class="container hero-content">
+            <h2 style="font-size: 3rem;">Pronto para Automatizar 100% dos Seus Orçamentos?</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 40px;">Experimente a precisão e velocidade do BIM sem compromisso.</p>
+            
+            <a href="#precos" class="btn btn-primary" style="background-color: var(--cor-destaque); border-color: var(--cor-destaque); color: var(--cor-texto-claro);">Começar Teste Gratuito de 7 Dias</a>
+            <p style="margin-top: 10px; font-size: 0.9em;">Não pedimos cartão de crédito. É só cadastrar e usar!</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h5>Produto</h5>
+                    <a href="#">Funcionalidades</a>
+                    <a href="#">Integração Revit</a>
+                    <a href="#">Planos e Preços</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h5>Suporte</h5>
+                    <a href="#">Central de Ajuda (FAQ)</a>
+                    <a href="#">Contato e Vendas</a>
+                    <a href="#">Documentação Técnica</a>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Empresa</h5>
+                    <a href="#">Sobre Nós</a>
+                    <a href="#">Segurança de Dados BIM</a>
+                    <a href="#">Política de Privacidade</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h5>Siga-nos</h5>
+                    <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                    <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 – [Nome da Aplicação]. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const header = item.querySelector('.faq-header');
+                const content = item.querySelector('.faq-content');
+
+                header.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+
+                    // Fecha todos os outros (efeito acordeão)
+                    faqItems.forEach(i => {
+                        i.classList.remove('active');
+                        i.querySelector('.faq-content').style.maxHeight = null;
+                    });
+
+                    // Abre ou fecha o item clicado
+                    if (!isActive) {
+                        item.classList.add('active');
+                        // Define o maxHeight para o scrollHeight do conteúdo para a animação
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            });
+        });
+
+        // NOTA: Para um efeito Paralaxe mais sofisticado e com camadas em movimento (JS Paralaxe),
+        // seria necessário um script mais complexo ou uma biblioteca como Rellax.js, que não é
+        // implementável em um bloco de código simples. O efeito CSS "background-attachment: fixed"
+        // já oferece o paralaxe clássico e funcional.
+    </script>
+
+</body>
+</html>
